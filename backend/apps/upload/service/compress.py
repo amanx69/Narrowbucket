@@ -11,7 +11,6 @@ except AttributeError:
     RESAMPLE = Image.ANTIALIAS
 
 
-# media_files/tasks.py
 
 @shared_task
 def image_compress(media_id):
@@ -22,7 +21,7 @@ def image_compress(media_id):
 
       
 
-        img           = Image.open(media.file.path)
+        img = Image.open(media.file.path)
         original_size = os.path.getsize(media.file.path)
         
 
@@ -69,6 +68,7 @@ def video_compress(media_id):
         name          = os.path.splitext(os.path.basename(input_path))[0]
         output_path   = f"/tmp/{name}_compressed.mp4"
         original_size = os.path.getsize(input_path)
+        print(original_size)
 
 
 
@@ -92,13 +92,6 @@ def video_compress(media_id):
         if result.returncode != 0:
         
             return
-
-        compressed_size = os.path.getsize(output_path)
-        saved           = round((1 - compressed_size / original_size) * 100, 1)
-        print(f"✅ Compressed : {round(compressed_size / (1024 * 1024), 2)} MB")
-        print(f"💾 Saved      : {saved}%")
-
-  
         with open(output_path, "rb") as f:
             filename = f"{name}_compressed.mp4"
             media.compress_media.save(            
@@ -106,9 +99,6 @@ def video_compress(media_id):
                 ContentFile(f.read()),
                 save = True                     
             )
-
-
-
     except Media.DoesNotExist:
         print("video donenot exit")
 
