@@ -86,3 +86,14 @@ class Media(models.Model):
     def is_video(self):
         return self.file_type == self.VIDEO
     
+    
+#! foled models
+ 
+class Folder(models.Model):
+    name= models.CharField(max_length=30,null=False,blank=False)
+    created_at= models.DateTimeField(auto_now_add=True)
+    updated_at= models.DateTimeField(null= True,blank= True)
+    
+    class Meta:
+         ordering = ["-created_at"]
+        
