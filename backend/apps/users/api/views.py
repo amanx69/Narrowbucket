@@ -12,7 +12,7 @@ from django.utils.decorators import method_decorator
 class SignupView(APIView):
     permission_classes=[]
     
-    @method_decorator(ratelimit(key="ip", rate="6/h", method="POST"))
+    @method_decorator(ratelimit(key="ip", rate="7/h", method="POST"))
     def post(self,request):
         
         ser= SignupSerlizer(data= request.data)
@@ -22,6 +22,7 @@ class SignupView(APIView):
         return Response({
             "message":"user create done",
             "token":token,
+            "uuid":user.uuid
            
         },status.HTTP_201_CREATED)
  
@@ -44,6 +45,6 @@ class Loginview(APIView):
             "access":token['access'],
             "user":{
                 "email":user.email,
-                "id":user.id
+                "id":user.uuid
             }
         },status.HTTP_200_OK)

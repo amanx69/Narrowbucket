@@ -25,7 +25,7 @@ class UserManager(BaseUserManager):
 
 class User(AbstractBaseUser, PermissionsMixin):
 
-    uuid = models.UUIDField(default=uuid.uuid4, editable=False)
+    uuid = models.UUIDField(default=uuid.uuid4, editable=False,primary_key=True,unique=True)
     email = models.EmailField(unique=True)
     is_active = models.BooleanField(default=True)
     is_verify = models.BooleanField(default=False)
